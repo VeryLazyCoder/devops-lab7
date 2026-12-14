@@ -22,13 +22,12 @@ async def get_user(user_id: int):
         if user is None:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
 
-        #return UserInfo(
+        return UserInfo(
             id=user.id,
             name=user.name,
             age=user.age,
             male=user.male
-        #)
-        return HTTPException
+        )
 
 
 @router.get("/", response_model=List[UserInfo])
@@ -45,8 +44,7 @@ async def get_users():
                 male=user.male
             ))
 
-    #return users
-    return HTTPException()
+    return users
 
 
 @router.post("/", status_code=status.HTTP_201_CREATED, response_model=int)
